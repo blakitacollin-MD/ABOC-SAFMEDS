@@ -4,37 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#143d36">
-  <meta name="description" content="A focused ABO Basic SAFMEDS study app with 125 shuffled recall and application cards.">
+  <meta name="description" content="A focused ABO Basic study app with SAFMEDS flashcards and 125 exam prep questions.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ABO SAFMEDS">
+  <meta name="apple-mobile-web-app-title" content="ABO Study">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="stylesheet" href="./style.css">
-  <title>ABO SAFMEDS</title>
+  <title>ABO Study</title>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#practice" aria-label="ABO SAFMEDS home">
         <span class="brand-mark" aria-hidden="true">A</span>
-        <span><strong>ABO SAFMEDS</strong><small>Basic exam practice</small></span>
+        <span><strong>ABO BASIC STUDY</strong><small>Cards and exam questions</small></span>
       </a>
       <button class="icon-button" id="installButton" hidden aria-label="Install app" title="Install app">＋</button>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="welcomeTitle">
-        <p class="eyebrow">125 shuffled study cards</p>
-        <h1 id="welcomeTitle">One minute at a time.</h1>
-        <p class="intro-copy">Say the answer before you reveal it. Keep the pace steady, then come back to the cards you missed.</p>
+        <p class="eyebrow">ABO Basic · Spectacle dispensing</p>
+        <h1 id="welcomeTitle">Build understanding step by step.</h1>
+        <p class="intro-copy">Practice a little at a time with recall cards, topic questions, and clear explanations. Study progress stays on this phone.</p>
       </section>
 
       <nav class="tabs" aria-label="App sections">
-        <button class="tab active" data-screen="practice" aria-current="page">Practice</button>
+        <button class="tab active" data-screen="practice" aria-current="page">Cards</button>
+        <button class="tab" data-screen="questions">Questions</button>
         <button class="tab" data-screen="progress">Progress</button>
-        <button class="tab" data-screen="install">Add to phone</button>
+        <button class="tab" data-screen="install">Phone app</button>
       </nav>
 
       <section id="practiceScreen" class="screen">
@@ -97,6 +98,71 @@
         <p id="loadError" class="load-error" hidden>Cards did not load. Reconnect once, then refresh this page.</p>
       </section>
 
+      <section id="questionsScreen" class="screen" hidden>
+        <div class="question-intro">
+          <p class="eyebrow">Exam-prep question bank</p>
+          <h2>Learn a topic, then quiz yourself.</h2>
+          <p>Filter by domain or topic. Start with 10 questions, build to 25, or work through all 125 at your own pace.</p>
+        </div>
+        <div id="questionSetup" class="panel question-setup">
+          <label class="field-label" for="questionDomain">Study area</label>
+          <select id="questionDomain" class="select-field"><option value="all">All six domains</option></select>
+          <label class="field-label spaced-label" for="questionTopic">Topic</label>
+          <select id="questionTopic" class="select-field"><option value="all">All topics</option></select>
+          <label class="field-label spaced-label" for="questionCount">Quiz length</label>
+          <select id="questionCount" class="select-field">
+            <option value="10">10 questions</option>
+            <option value="25">25 questions</option>
+            <option value="all">All available questions</option>
+          </select>
+          <label class="check-row">
+            <input type="checkbox" id="missedQuestionsOnly">
+            <span><strong>Review questions I missed</strong><small id="questionMissedCount">No missed questions saved yet</small></span>
+          </label>
+          <button class="primary-button" id="startQuizButton" disabled>Start quiz <span aria-hidden="true">→</span></button>
+          <p id="questionAvailability" class="private-note">Loading the question bank…</p>
+          <p class="question-scope">The bank has 100 recall questions matched to the ABO Basic scored-domain counts, plus 25 original application questions for extra practice. These are study aids, not official ABO questions; the 25 extra questions do not represent the exam’s unscored pretest items.</p>
+        </div>
+
+        <div id="quizPanel" class="quiz-panel" hidden>
+          <div class="quiz-status">
+            <span id="quizPosition">Question 1 of 10</span>
+            <span id="quizDomain" class="domain-chip">Domain</span>
+          </div>
+          <div class="quiz-progress-track" aria-hidden="true"><div id="quizProgressBar"></div></div>
+          <article class="question-card" aria-live="polite">
+            <p id="quizTopic" class="eyebrow"></p>
+            <h2 id="quizPrompt"></h2>
+            <div id="answerChoices" class="answer-choices" role="group" aria-label="Answer choices"></div>
+            <div id="quizFeedback" class="quiz-feedback" role="status" hidden>
+              <strong id="quizFeedbackTitle"></strong>
+              <p id="quizFeedbackAnswer"></p>
+              <p id="quizExplanation"></p>
+            </div>
+          </article>
+          <div class="quiz-actions">
+            <button id="endQuizButton" class="text-button">Finish early</button>
+            <button id="nextQuestionButton" class="primary-button" hidden>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div id="quizResult" class="panel quiz-result" hidden>
+          <p class="eyebrow">Quiz complete</p>
+          <h2 id="quizResultTitle">Good work.</h2>
+          <p id="quizResultMessage"></p>
+          <div class="result-grid">
+            <div><strong id="quizResultCorrect">0</strong><span>correct</span></div>
+            <div><strong id="quizResultMissed">0</strong><span>missed</span></div>
+            <div><strong id="quizResultScore">0%</strong><span>score</span></div>
+          </div>
+          <h3 id="missedReviewHeading" hidden>Review these answers</h3>
+          <div id="missedReviewList" class="missed-review-list"></div>
+          <button class="primary-button" id="anotherQuizButton">Choose another quiz <span aria-hidden="true">→</span></button>
+          <button class="text-button" id="reviewQuestionsButton">Practice missed questions</button>
+        </div>
+        <p id="questionLoadError" class="load-error" hidden>Questions did not load. Reconnect once, then refresh this page.</p>
+      </section>
+
       <section id="progressScreen" class="screen" hidden>
         <div class="panel progress-panel">
           <p class="eyebrow">Your practice</p>
@@ -108,6 +174,13 @@
           </div>
           <h3>Recent rounds</h3>
           <div id="historyList" class="history-list"></div>
+          <h3>Question practice</h3>
+          <div class="progress-totals question-progress-totals">
+            <div><strong id="quizSessionsTotal">0</strong><span>quizzes</span></div>
+            <div><strong id="quizCorrectTotal">0</strong><span>correct answers</span></div>
+            <div><strong id="quizMissedTotal">0</strong><span>questions to review</span></div>
+          </div>
+          <div id="quizHistoryList" class="history-list"></div>
           <button id="clearProgress" class="text-button subtle">Clear saved progress on this device</button>
         </div>
       </section>
@@ -115,8 +188,8 @@
       <section id="installScreen" class="screen" hidden>
         <div class="panel install-panel">
           <p class="eyebrow">Use it like an app</p>
-          <h2>Save ABO SAFMEDS to your home screen.</h2>
-          <p>Once the site is hosted securely, add it to your phone for a full-screen shortcut. After the first load, the cards work offline.</p>
+          <h2>Save ABO Basic Study to your home screen.</h2>
+          <p>Add this site to your phone for a full-screen shortcut. After the first load, the cards and question bank work offline.</p>
           <div class="install-instructions">
             <h3>On iPhone</h3>
             <ol><li>Open this site in Safari.</li><li>Tap the Share button.</li><li>Choose <strong>Add to Home Screen</strong>, then tap Add.</li></ol>
@@ -128,8 +201,9 @@
         </div>
       </section>
     </main>
-    <footer><span>ABO Basic · spectacle dispensing</span><span>Made for short, daily practice</span></footer>
+    <footer><span>ABO Basic · spectacle dispensing</span><span>Independent study aid</span></footer>
   </div>
+  <script src="./questions.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

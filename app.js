@@ -38,7 +38,7 @@
   const missedIds = () => readJSON(MISSED_KEY, []);
 
   function showScreen(name) {
-    const screens = { practice: els.practiceScreen, progress: els.progressScreen, install: els.installScreen };
+    const screens = { practice: els.practiceScreen, questions: $('questionsScreen'), progress: els.progressScreen, install: els.installScreen };
     Object.entries(screens).forEach(([key, node]) => { node.hidden = key !== name; });
     els.tabs.forEach((tab) => {
       const active = tab.dataset.screen === name;

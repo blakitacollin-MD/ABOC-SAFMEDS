@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ABO SAFMEDS Study Cards",
-  "short_name": "ABO SAFMEDS",
-  "description": "A 125-card ABO Basic SAFMEDS study app.",
+  "name": "ABO Basic Study",
+  "short_name": "ABO Basic",
+  "description": "ABO Basic SAFMEDS cards and exam-prep questions.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,6 +1,6 @@
-const CACHE_NAME = 'abo-safmeds-v1';
+const CACHE_NAME = 'abo-safmeds-v2';
 const APP_FILES = [
-  './', './index.html', './style.css', './app.js', './cards.json',
+  './', './index.html', './style.css', './app.js', './questions.js', './cards.json', './questions.json',
   './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'
 ];
 self.addEventListener('install', (event) => {
