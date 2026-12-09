@@ -138,7 +138,7 @@
     els.feedback.classList.toggle('incorrect', !isCorrect);
     els.feedbackTitle.textContent = isCorrect ? 'Correct' : 'Not quite';
     els.feedbackAnswer.textContent = isCorrect ? '' : `Correct answer: ${question.answer}`;
-    els.feedbackExplanation.textContent = question.explanation;
+    els.explanation.textContent = question.explanation;
     els.feedback.hidden = false;
     els.next.hidden = false;
     els.next.firstChild.textContent = quiz.index + 1 >= quiz.queue.length ? 'See results ' : 'Next question ';
